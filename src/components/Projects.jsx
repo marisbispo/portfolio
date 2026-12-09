@@ -32,33 +32,51 @@ export function Projects() {
         <div className="projects-grid">
           {filteredProjects.map((project) => (
             <article key={project.id} className="project-card">
-              <div>
-                <div className="project-header">
-                  <span className="project-category">{project.category}</span>
-                  <span className="project-status">{project.status}</span>
-                </div>
-
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-
-                <div className="tech-list">
-                  {project.techs.map((tech) => (
-                    <span key={tech} className="tech-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+              <div className="project-thumb">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`Prévia do projeto ${project.title}`}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                ) : null}
               </div>
 
-              <div className="project-links">
-                <a href={project.repoUrl} target="_blank" rel="noreferrer">
-                  <Code2 size={16} /> Código
-                </a>
-                {project.liveUrl !== "#" && (
-                  <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                    <ExternalLink size={16} /> Demo ao vivo
+              <div className="project-body">
+                <div>
+                  <div className="project-header">
+                    <span className="project-category">{project.category}</span>
+                    <span className="project-status">{project.status}</span>
+                  </div>
+
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+
+                  <div className="tech-list">
+                    {project.techs.map((tech) => (
+                      <span key={tech} className="tech-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="project-links">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="project-link-primary"
+                  >
+                    <ExternalLink size={16} /> Visualizar
                   </a>
-                )}
+                  <a href={project.repoUrl} target="_blank" rel="noreferrer">
+                    <Code2 size={16} /> Código
+                  </a>
+                </div>
               </div>
             </article>
           ))}
